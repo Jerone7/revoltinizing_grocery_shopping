@@ -1,0 +1,26 @@
+.search-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 20px;
+}
+
+.search-page__title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 20px;
+}
+
+.search-page__loading,
+.search-page__empty {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    padding: 40px 0;
+    text-align: center;
+}
+
+.search-page__grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}

@@ -1,0 +1,77 @@
+.login-overlay {
+    background: rgba(0, 0, 0, 0.5);
+    /* Semi-transparent background */
+    backdrop-filter: blur(5px);
+    /* Nice blur effect */
+    z-index: 1050;
+    /* Bootstrap modal z-index is 1055, this should be high enough */
+}
+
+/* Optional: Custom animation for success state */
+.animate-fade-in {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Custom focus ring for Bootstrap inputs to match theme */
+.form-control:focus {
+    border-color: #0c831f;
+    box-shadow: 0 0 0 0.25rem rgba(12, 131, 31, 0.25);
+}
+
+.btn-success {
+    background-color: #0c831f;
+    border-color: #0c831f;
+}
+
+.btn-success:hover,
+.btn-success:active,
+.btn-success:focus {
+    background-color: #096b19 !important;
+    border-color: #096b19 !important;
+}
+
+.text-success {
+    color: #0c831f !important;
+}
+
+.login-forgot-link {
+    color: #0c831f;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.login-forgot-link:hover {
+    color: #096b19;
+    text-decoration: underline;
+}
+
+.login-password-toggle {
+    z-index: 5;
+    color: #666;
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+
+.login-password-toggle:hover,
+.login-password-toggle:focus {
+    color: #0c831f;
+}
+
+@media (max-width: 576px) {
+    .modal-dialog {
+        margin: 10px;
+    }
+}

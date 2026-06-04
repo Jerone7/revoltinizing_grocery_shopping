@@ -1,0 +1,238 @@
+.hero-banner {
+  margin: 0 auto;
+  max-width: 1200px;
+  padding: 0 16px;
+}
+
+.hero-section {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 16px;
+  height: 280px;
+  background-color: #1a1a2e;
+  display: flex;
+  align-items: center;
+  padding: 0 40px;
+  transition: background-image 0.4s ease-in-out;
+}
+
+.hero-main-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+}
+
+/* Dark overlay so white text is always readable over any image */
+.hero-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,
+      rgba(0, 0, 0, 0.65) 0%,
+      rgba(0, 0, 0, 0.3) 50%,
+      rgba(0, 0, 0, 0.05) 100%);
+  z-index: 1;
+}
+
+.hero-content {
+  color: white;
+  z-index: 2;
+  max-width: 420px;
+}
+
+.hero-content h1 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: white;
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+
+.hero-content p {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 16px;
+}
+
+.hero-slide-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  font-size: 1.4rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 3;
+}
+
+.hero-slide-btn--prev {
+  left: 14px;
+}
+
+.hero-slide-btn--next {
+  right: 14px;
+}
+
+.hero-slide-dots {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 12px;
+  display: flex;
+  gap: 8px;
+  z-index: 3;
+}
+
+.hero-slide-dot {
+  width: 9px;
+  height: 9px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  padding: 0;
+}
+
+.hero-slide-dot.is-active {
+  width: 18px;
+  background: #fff;
+}
+
+.hero-btn {
+  display: inline-block;
+  padding: 10px 28px;
+  background: var(--brand-green);
+  color: white;
+  border: none;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  text-decoration: none;
+}
+
+.hero-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  color: var(--brand-green);
+}
+
+/* Promo / sub-banner cards */
+.promo-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.promo-card {
+  border-radius: 20px;
+  min-height: 180px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.promo-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Loading skeleton for cards while images load */
+.promo-card--loading {
+  background: linear-gradient(90deg, #e0e0e0 25%, #f0f0f0 50%, #e0e0e0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Fallback gradients when no image is available */
+.promo-card--pharmacy {
+  background-color: #0d47a1;
+  background-image: linear-gradient(135deg, #1e88e5, #0d47a1);
+}
+
+.promo-card--pet {
+  background-color: #e64a19;
+  background-image: linear-gradient(135deg, #ff8a65, #e64a19);
+}
+
+.promo-card--baby {
+  background-color: #6a1b9a;
+  background-image: linear-gradient(135deg, #ab47bc, #6a1b9a);
+}
+
+@media (max-width: 768px) {
+  .hero-banner {
+    display: none;
+  }
+
+  .hero-section {
+    height: 200px;
+    padding: 0 20px;
+  }
+
+  .hero-content h1 {
+    font-size: 1.3rem;
+  }
+
+  .hero-slide-btn {
+    width: 30px;
+    height: 30px;
+    font-size: 1.2rem;
+  }
+
+  .hero-slide-btn--prev {
+    left: 10px;
+  }
+
+  .hero-slide-btn--next {
+    right: 10px;
+  }
+
+  .promo-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-section {
+    height: 160px;
+    padding: 0 16px;
+  }
+
+  .hero-content h1 {
+    font-size: 1.1rem;
+  }
+
+  .hero-btn {
+    padding: 8px 20px;
+    font-size: 0.8rem;
+  }
+}
